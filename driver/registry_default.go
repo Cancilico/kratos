@@ -321,7 +321,7 @@ func (m *RegistryDefault) selfServiceStrategies() []any {
 			m.selfserviceStrategies = []any{
 				profile.NewStrategy(m), // <- should remain first
 				password.NewStrategy(m),
-				oidc.NewStrategy(m),
+				oidc.NewStrategy(m, oidc.WithOnConflictingIdentity(oidc.CVisionConflictingIdentityPolicyFromEnvironment(m))),
 				code.NewStrategy(m),
 				link.NewStrategy(m),
 				totp.NewStrategy(m),
