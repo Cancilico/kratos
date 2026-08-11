@@ -24,3 +24,8 @@ in the same identity update that persists the Google credential.
 The policy token is sent in `X-Kratos-Link-Policy-Token`. The decision endpoint
 must not be publicly trusted based on request payload alone; it must authenticate
 this token and independently validate the identity and invitation grant.
+
+Build the staging-compatible image with `.docker/Dockerfile-cvision`. Its Debian
+runtime matches the CGO builder ABI and retains the shell, `sed`, and `wget`
+required by the staging Compose configuration while continuing to run Kratos as
+the unprivileged `ory` user.
